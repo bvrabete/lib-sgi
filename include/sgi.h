@@ -1,3 +1,8 @@
+/*
+ * sgi.h - Public C99 API for libsgi (Silicon Graphics / IRIS RGB image format)
+ * Copyright (c) 2026 Brad Vrabete (MIT License)
+ */
+
 #ifndef SGI_H
 #define SGI_H
 
@@ -12,6 +17,7 @@ extern "C" {
 #define LIBSGI_VERSION_MAJOR 1
 #define LIBSGI_VERSION_MINOR 0
 #define LIBSGI_VERSION_PATCH 0
+#define LIBSGI_VERSION_STRING "1.0.0"
 
 #define SGI_MAGIC 474
 #define SGI_HEADER_SIZE 512
@@ -69,6 +75,9 @@ typedef struct sgi_io {
     sgi_write_fn write;
     sgi_seek_fn  seek; /* Required for RLE reading/writing */
 } sgi_io_t;
+
+/* Return library version string (e.g. "1.0.0"). */
+const char *sgi_version(void);
 
 /* Return human-readable error message for a status code. */
 const char *sgi_strerror(sgi_status_t status);

@@ -1,9 +1,18 @@
+/*
+ * sgi.c - Standalone C99 SGI (IRIS RGB) reader/writer implementation
+ * Copyright (c) 2026 Brad Vrabete (MIT License)
+ */
+
 #include "sgi.h"
 #include "sgi_endian.h"
 
 #include <limits.h>
 #include <stdlib.h>
 #include <string.h>
+
+const char *sgi_version(void) {
+    return LIBSGI_VERSION_STRING;
+}
 
 static int sgi_validate_header(const sgi_header_t *hdr) {
     if (!hdr) return SGI_ERR_INVALID_ARG;
