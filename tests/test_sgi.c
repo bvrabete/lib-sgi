@@ -1,3 +1,8 @@
+/*
+ * test_sgi.c - Unit and round-trip tests for libsgi
+ * Copyright (c) 2026 Brad Vrabete (MIT License)
+ */
+
 #include "sgi.h"
 
 #include <assert.h>

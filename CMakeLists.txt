@@ -8,6 +8,8 @@ option(LIBSGI_BUILD_SHARED "Build shared library" ON)
 option(LIBSGI_BUILD_STATIC "Build static library" ON)
 option(LIBSGI_BUILD_TESTS "Build unit tests" ON)
 
+set(CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS ON)
+
 if(LIBSGI_BUILD_SHARED)
     add_library(sgi_shared SHARED src/sgi.c)
     add_library(libsgi::sgi ALIAS sgi_shared)

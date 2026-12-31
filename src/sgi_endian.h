@@ -1,3 +1,8 @@
+/*
+ * sgi_endian.h - Internal big-endian byte-order helpers for libsgi
+ * Copyright (c) 2026 Brad Vrabete (MIT License)
+ */
+
 #ifndef SGI_ENDIAN_H
 #define SGI_ENDIAN_H
 
