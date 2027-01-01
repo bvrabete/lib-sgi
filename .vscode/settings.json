@@ -10,6 +10,7 @@
         "editor.defaultFormatter": "ms-vscode.cpptools",
         "editor.formatOnSave": true
     },
+    "sonarlint.pathToCompileCommands": "${workspaceFolder}/build/compile_commands.json",
     "sonarlint.connectedMode.project": {
         "connectionId": "bvrabete",
         "projectKey": "bvrabete_lib-sgi"
