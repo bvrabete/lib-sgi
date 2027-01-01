@@ -76,7 +76,7 @@ typedef struct sgi_io {
   sgi_seek_fn seek; /* Required for RLE reading/writing */
 } sgi_io_t;
 
-/* Return library version string (e.g. "1.0.0"). */
+/* Return library version string (e.g. "1.1.1"). */
 const char *sgi_version(void);
 
 /* Return human-readable error message for a status code. */
