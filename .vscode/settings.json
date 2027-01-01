@@ -1,0 +1,17 @@
+{
+    "sonarlint.connectedMode.project": {
+        "connectionId": "bvrabete",
+        "projectKey": "bvrabete_lib-sgi"
+    },
+    "sonarlint.pathToCompileCommands": "${workspaceFolder}/build/compile_commands.json",
+    "cSpell.language": "en-GB",
+    "cSpell.allowCompoundWords": true,
+    "cSpell.words": [
+        "dir",
+        "INCLUDEDIR",
+        "libsgi",
+        "MSVC",
+        "SOVERSION",
+        "Wextra"
+    ]
+}
