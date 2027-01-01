@@ -28,20 +28,29 @@ static int sgi_validate_header(const sgi_header_t *hdr) {
 
 const char *sgi_strerror(sgi_status_t status) {
     switch (status) {
-        case SGI_OK: return "Success";
-        case SGI_ERR_INVALID_ARG: return "Invalid argument";
-        case SGI_ERR_IO: return "I/O error";
-        case SGI_ERR_BAD_MAGIC: return "Invalid SGI magic number";
-        case SGI_ERR_UNSUPPORTED: return "Unsupported SGI format feature";
-        case SGI_ERR_CORRUPT: return "Corrupt SGI data";
-        case SGI_ERR_OOM: return "Out of memory";
-        case SGI_ERR_BUFFER_TOO_SMALL: return "Output buffer too small";
-        default: return "Unknown error";
+    case SGI_OK:
+        return "Success";
+    case SGI_ERR_INVALID_ARG:
+        return "Invalid argument";
+    case SGI_ERR_IO:
+        return "I/O error";
+    case SGI_ERR_BAD_MAGIC:
+        return "Invalid SGI magic number";
+    case SGI_ERR_UNSUPPORTED:
+        return "Unsupported SGI format feature";
+    case SGI_ERR_CORRUPT:
+        return "Corrupt SGI data";
+    case SGI_ERR_OOM:
+        return "Out of memory";
+    case SGI_ERR_BUFFER_TOO_SMALL:
+        return "Output buffer too small";
+    default:
+        return "Unknown error";
     }
 }
 
-void sgi_header_init(sgi_header_t *hdr, uint16_t width, uint16_t height,
-                     uint16_t channels, uint8_t bpc, sgi_storage_t storage) {
+void sgi_header_init(sgi_header_t *hdr, uint16_t width, uint16_t height, uint16_t channels,
+                     uint8_t bpc, sgi_storage_t storage) {
     if (!hdr) return;
     memset(hdr, 0, sizeof(*hdr));
     hdr->magic = SGI_MAGIC;
@@ -157,8 +166,8 @@ static uint16_t sgi_load_sample(const uint8_t *in_planar, size_t idx, uint8_t bp
     }
 }
 
-static void sgi_planar_to_interleaved(const uint8_t *planar, uint8_t *interleaved,
-                                      uint16_t w, uint16_t h, uint16_t c, uint8_t bpc) {
+static void sgi_planar_to_interleaved(const uint8_t *planar, uint8_t *interleaved, uint16_t w,
+                                      uint16_t h, uint16_t c, uint8_t bpc) {
     size_t plane_samples = (size_t)w * h;
     if (bpc == 1) {
         for (size_t i = 0; i < plane_samples; ++i) {
@@ -177,8 +186,8 @@ static void sgi_planar_to_interleaved(const uint8_t *planar, uint8_t *interleave
     }
 }
 
-static void sgi_interleaved_to_planar(const uint8_t *interleaved, uint8_t *planar,
-                                      uint16_t w, uint16_t h, uint16_t c, uint8_t bpc) {
+static void sgi_interleaved_to_planar(const uint8_t *interleaved, uint8_t *planar, uint16_t w,
+                                      uint16_t h, uint16_t c, uint8_t bpc) {
     size_t plane_samples = (size_t)w * h;
     if (bpc == 1) {
         for (size_t i = 0; i < plane_samples; ++i) {
@@ -197,8 +206,8 @@ static void sgi_interleaved_to_planar(const uint8_t *interleaved, uint8_t *plana
     }
 }
 
-static sgi_status_t sgi_rle_decompress_row(const uint8_t *src, size_t src_len,
-                                           uint8_t *dst_row, uint16_t width, uint8_t bpc) {
+static sgi_status_t sgi_rle_decompress_row(const uint8_t *src, size_t src_len, uint8_t *dst_row,
+                                           uint16_t width, uint8_t bpc) {
     size_t pos = 0;
     uint16_t x = 0;
 
@@ -239,7 +248,8 @@ static sgi_status_t sgi_rle_decompress_row(const uint8_t *src, size_t src_len,
     return (x == width) ? SGI_OK : SGI_ERR_CORRUPT;
 }
 
-static size_t sgi_rle_compress_row(const uint8_t *src_row, uint16_t width, uint8_t bpc, uint8_t *dst) {
+static size_t sgi_rle_compress_row(const uint8_t *src_row, uint16_t width, uint8_t bpc,
+                                   uint8_t *dst) {
     size_t out = 0;
     uint16_t i = 0;
 
@@ -301,8 +311,8 @@ static size_t sgi_rle_compress_row(const uint8_t *src_row, uint16_t width, uint8
     return out;
 }
 
-sgi_status_t sgi_read_io(const sgi_io_t *io, sgi_header_t *hdr,
-                         sgi_layout_t layout, void **out_pixels, size_t *out_size) {
+sgi_status_t sgi_read_io(const sgi_io_t *io, sgi_header_t *hdr, sgi_layout_t layout,
+                         void **out_pixels, size_t *out_size) {
     if (!io || !io->read || !hdr || !out_pixels) return SGI_ERR_INVALID_ARG;
     *out_pixels = NULL;
     if (out_size) *out_size = 0;
@@ -383,7 +393,8 @@ sgi_status_t sgi_read_io(const sgi_io_t *io, sgi_header_t *hdr,
                 free(planar);
                 return SGI_ERR_IO;
             }
-            st = sgi_rle_decompress_row(rle_buf, len, planar + row * row_bytes, hdr->xsize, hdr->bpc);
+            st = sgi_rle_decompress_row(rle_buf, len, planar + row * row_bytes, hdr->xsize,
+                                        hdr->bpc);
             if (st != SGI_OK) {
                 free(rle_buf);
                 free(tab_raw);
@@ -401,7 +412,8 @@ sgi_status_t sgi_read_io(const sgi_io_t *io, sgi_header_t *hdr,
             free(planar);
             return SGI_ERR_OOM;
         }
-        sgi_planar_to_interleaved(planar, interleaved, hdr->xsize, hdr->ysize, hdr->zsize, hdr->bpc);
+        sgi_planar_to_interleaved(planar, interleaved, hdr->xsize, hdr->ysize, hdr->zsize,
+                                  hdr->bpc);
         free(planar);
         *out_pixels = interleaved;
     } else {
@@ -412,8 +424,8 @@ sgi_status_t sgi_read_io(const sgi_io_t *io, sgi_header_t *hdr,
     return SGI_OK;
 }
 
-sgi_status_t sgi_write_io(const sgi_io_t *io, const sgi_header_t *hdr,
-                          sgi_layout_t layout, const void *pixels) {
+sgi_status_t sgi_write_io(const sgi_io_t *io, const sgi_header_t *hdr, sgi_layout_t layout,
+                          const void *pixels) {
     if (!io || !io->write || !hdr || !pixels) return SGI_ERR_INVALID_ARG;
 
     uint8_t hdr_buf[SGI_HEADER_SIZE];
@@ -428,8 +440,8 @@ sgi_status_t sgi_write_io(const sgi_io_t *io, const sgi_header_t *hdr,
     if (layout == SGI_LAYOUT_INTERLEAVED && hdr->zsize > 1) {
         tmp_planar = (uint8_t *)malloc(total_bytes);
         if (!tmp_planar) return SGI_ERR_OOM;
-        sgi_interleaved_to_planar((const uint8_t *)pixels, tmp_planar,
-                                  hdr->xsize, hdr->ysize, hdr->zsize, hdr->bpc);
+        sgi_interleaved_to_planar((const uint8_t *)pixels, tmp_planar, hdr->xsize, hdr->ysize,
+                                  hdr->zsize, hdr->bpc);
         planar = tmp_planar;
     }
 
@@ -495,7 +507,8 @@ sgi_status_t sgi_write_io(const sgi_io_t *io, const sgi_header_t *hdr,
         size_t row_bytes = (size_t)hdr->xsize * hdr->bpc;
         uint64_t cur_offset = (uint64_t)SGI_HEADER_SIZE + (uint64_t)tab_bytes * 2;
         for (size_t row = 0; row < tab_entries; ++row) {
-            size_t rle_len = sgi_rle_compress_row(planar + row * row_bytes, hdr->xsize, hdr->bpc, rle_row);
+            size_t rle_len =
+                sgi_rle_compress_row(planar + row * row_bytes, hdr->xsize, hdr->bpc, rle_row);
             if (cur_offset > UINT32_MAX || rle_len > UINT32_MAX) {
                 free(rle_row);
                 free(tab_raw);
@@ -542,22 +555,22 @@ static int sgi_fp_seek(void *user, int64_t offset, int whence) {
 #endif
 }
 
-sgi_status_t sgi_read_fp(FILE *fp, sgi_header_t *hdr,
-                         sgi_layout_t layout, void **out_pixels, size_t *out_size) {
+sgi_status_t sgi_read_fp(FILE *fp, sgi_header_t *hdr, sgi_layout_t layout, void **out_pixels,
+                         size_t *out_size) {
     if (!fp) return SGI_ERR_INVALID_ARG;
-    sgi_io_t io = { fp, sgi_fp_read, NULL, sgi_fp_seek };
+    sgi_io_t io = {fp, sgi_fp_read, NULL, sgi_fp_seek};
     return sgi_read_io(&io, hdr, layout, out_pixels, out_size);
 }
 
-sgi_status_t sgi_write_fp(FILE *fp, const sgi_header_t *hdr,
-                          sgi_layout_t layout, const void *pixels) {
+sgi_status_t sgi_write_fp(FILE *fp, const sgi_header_t *hdr, sgi_layout_t layout,
+                          const void *pixels) {
     if (!fp) return SGI_ERR_INVALID_ARG;
-    sgi_io_t io = { fp, NULL, sgi_fp_write, sgi_fp_seek };
+    sgi_io_t io = {fp, NULL, sgi_fp_write, sgi_fp_seek};
     return sgi_write_io(&io, hdr, layout, pixels);
 }
 
-sgi_status_t sgi_read_file(const char *path, sgi_header_t *hdr,
-                           sgi_layout_t layout, void **out_pixels, size_t *out_size) {
+sgi_status_t sgi_read_file(const char *path, sgi_header_t *hdr, sgi_layout_t layout,
+                           void **out_pixels, size_t *out_size) {
     if (!path) return SGI_ERR_INVALID_ARG;
     FILE *fp = fopen(path, "rb");
     if (!fp) return SGI_ERR_IO;
@@ -566,8 +579,8 @@ sgi_status_t sgi_read_file(const char *path, sgi_header_t *hdr,
     return st;
 }
 
-sgi_status_t sgi_write_file(const char *path, const sgi_header_t *hdr,
-                            sgi_layout_t layout, const void *pixels) {
+sgi_status_t sgi_write_file(const char *path, const sgi_header_t *hdr, sgi_layout_t layout,
+                            const void *pixels) {
     if (!path) return SGI_ERR_INVALID_ARG;
     FILE *fp = fopen(path, "wb");
     if (!fp) return SGI_ERR_IO;
@@ -579,9 +592,9 @@ sgi_status_t sgi_write_file(const char *path, const sgi_header_t *hdr,
 /* Memory adapters */
 typedef struct sgi_mem_stream {
     uint8_t *buf;
-    size_t   size;
-    size_t   pos;
-    size_t   max_written;
+    size_t size;
+    size_t pos;
+    size_t max_written;
 } sgi_mem_stream_t;
 
 static size_t sgi_mem_read(void *user, void *dst, size_t size) {
@@ -606,28 +619,32 @@ static size_t sgi_mem_write(void *user, const void *src, size_t size) {
 static int sgi_mem_seek(void *user, int64_t offset, int whence) {
     sgi_mem_stream_t *m = (sgi_mem_stream_t *)user;
     int64_t target = 0;
-    if (whence == SEEK_SET) target = offset;
-    else if (whence == SEEK_CUR) target = (int64_t)m->pos + offset;
-    else if (whence == SEEK_END) target = (int64_t)m->size + offset;
-    else return -1;
+    if (whence == SEEK_SET)
+        target = offset;
+    else if (whence == SEEK_CUR)
+        target = (int64_t)m->pos + offset;
+    else if (whence == SEEK_END)
+        target = (int64_t)m->size + offset;
+    else
+        return -1;
     if (target < 0 || (uint64_t)target > m->size) return -1;
     m->pos = (size_t)target;
     return 0;
 }
 
-sgi_status_t sgi_read_memory(const void *data, size_t size, sgi_header_t *hdr,
-                             sgi_layout_t layout, void **out_pixels, size_t *out_size) {
+sgi_status_t sgi_read_memory(const void *data, size_t size, sgi_header_t *hdr, sgi_layout_t layout,
+                             void **out_pixels, size_t *out_size) {
     if (!data || size < SGI_HEADER_SIZE) return SGI_ERR_INVALID_ARG;
-    sgi_mem_stream_t m = { (uint8_t *)data, size, 0, 0 };
-    sgi_io_t io = { &m, sgi_mem_read, NULL, sgi_mem_seek };
+    sgi_mem_stream_t m = {(uint8_t *)data, size, 0, 0};
+    sgi_io_t io = {&m, sgi_mem_read, NULL, sgi_mem_seek};
     return sgi_read_io(&io, hdr, layout, out_pixels, out_size);
 }
 
 sgi_status_t sgi_write_memory(void *data, size_t capacity, size_t *out_written,
                               const sgi_header_t *hdr, sgi_layout_t layout, const void *pixels) {
     if (!data || capacity < SGI_HEADER_SIZE) return SGI_ERR_BUFFER_TOO_SMALL;
-    sgi_mem_stream_t m = { (uint8_t *)data, capacity, 0, 0 };
-    sgi_io_t io = { &m, NULL, sgi_mem_write, sgi_mem_seek };
+    sgi_mem_stream_t m = {(uint8_t *)data, capacity, 0, 0};
+    sgi_io_t io = {&m, NULL, sgi_mem_write, sgi_mem_seek};
     sgi_status_t st = sgi_write_io(&io, hdr, layout, pixels);
     if (out_written) *out_written = m.max_written;
     return st;

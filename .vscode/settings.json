@@ -1,17 +1,29 @@
 {
+    "C_Cpp.formatting": "clangFormat",
+    "C_Cpp.clang_format_style": "file",
+    "C_Cpp.clang_format_fallbackStyle": "LLVM",
+    "[c]": {
+        "editor.defaultFormatter": "ms-vscode.cpptools",
+        "editor.formatOnSave": true
+    },
+    "[cpp]": {
+        "editor.defaultFormatter": "ms-vscode.cpptools",
+        "editor.formatOnSave": true
+    },
     "sonarlint.connectedMode.project": {
         "connectionId": "bvrabete",
         "projectKey": "bvrabete_lib-sgi"
     },
-    "sonarlint.pathToCompileCommands": "${workspaceFolder}/build/compile_commands.json",
-    "cSpell.language": "en-GB",
-    "cSpell.allowCompoundWords": true,
     "cSpell.words": [
-        "dir",
-        "INCLUDEDIR",
-        "libsgi",
-        "MSVC",
-        "SOVERSION",
-        "Wextra"
+        "ctest",
+        "LIBSGI",
+        "pixmax",
+        "pixmin",
+        "rgba",
+        "RGBRGB",
+        "Vrabete",
+        "xsize",
+        "ysize",
+        "zsize"
     ]
 }

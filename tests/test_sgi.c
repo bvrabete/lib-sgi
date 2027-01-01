@@ -53,20 +53,22 @@ static void test_8bit_verbatim_and_rle(void) {
         }
     }
 
-    sgi_storage_t modes[2] = { SGI_STORAGE_VERBATIM, SGI_STORAGE_RLE };
+    sgi_storage_t modes[2] = {SGI_STORAGE_VERBATIM, SGI_STORAGE_RLE};
     for (int m = 0; m < 2; ++m) {
         sgi_header_t hdr;
         sgi_header_init(&hdr, w, h, c, 1, modes[m]);
 
         uint8_t mem[65536];
         size_t written = 0;
-        assert(sgi_write_memory(mem, sizeof(mem), &written, &hdr, SGI_LAYOUT_INTERLEAVED, pixels) == SGI_OK);
+        assert(sgi_write_memory(mem, sizeof(mem), &written, &hdr, SGI_LAYOUT_INTERLEAVED, pixels) ==
+               SGI_OK);
         assert(written > SGI_HEADER_SIZE);
 
         sgi_header_t out_hdr;
         void *decoded = NULL;
         size_t out_size = 0;
-        assert(sgi_read_memory(mem, written, &out_hdr, SGI_LAYOUT_INTERLEAVED, &decoded, &out_size) == SGI_OK);
+        assert(sgi_read_memory(mem, written, &out_hdr, SGI_LAYOUT_INTERLEAVED, &decoded,
+                               &out_size) == SGI_OK);
         assert(out_size == px_bytes);
         assert(memcmp(pixels, decoded, px_bytes) == 0);
         sgi_free(decoded);
@@ -105,20 +107,23 @@ static void test_16bit_planar_and_file(void) {
 static void test_grayscale_verbatim(void) {
     const uint16_t w = 8, h = 4, c = 1;
     uint8_t pixels[32];
-    for (int i = 0; i < 32; ++i) pixels[i] = (uint8_t)(i * 7);
+    for (int i = 0; i < 32; ++i)
+        pixels[i] = (uint8_t)(i * 7);
 
     sgi_header_t hdr;
     sgi_header_init(&hdr, w, h, c, 1, SGI_STORAGE_VERBATIM);
 
     uint8_t mem[1024];
     size_t written = 0;
-    assert(sgi_write_memory(mem, sizeof(mem), &written, &hdr, SGI_LAYOUT_INTERLEAVED, pixels) == SGI_OK);
+    assert(sgi_write_memory(mem, sizeof(mem), &written, &hdr, SGI_LAYOUT_INTERLEAVED, pixels) ==
+           SGI_OK);
     assert(written == SGI_HEADER_SIZE + 32);
 
     sgi_header_t out_hdr;
     void *decoded = NULL;
     size_t out_size = 0;
-    assert(sgi_read_memory(mem, written, &out_hdr, SGI_LAYOUT_INTERLEAVED, &decoded, &out_size) == SGI_OK);
+    assert(sgi_read_memory(mem, written, &out_hdr, SGI_LAYOUT_INTERLEAVED, &decoded, &out_size) ==
+           SGI_OK);
     assert(out_size == 32);
     assert(memcmp(pixels, decoded, 32) == 0);
     sgi_free(decoded);
