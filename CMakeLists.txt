@@ -1,12 +1,16 @@
 cmake_minimum_required(VERSION 3.16)
 project(libsgi VERSION 1.0.0 LANGUAGES C)
 
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
 
 option(LIBSGI_BUILD_SHARED "Build shared library" ON)
 option(LIBSGI_BUILD_STATIC "Build static library" ON)
 option(LIBSGI_BUILD_TESTS "Build unit tests" ON)
+
+set(CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS ON)
 
 if(LIBSGI_BUILD_SHARED)
     add_library(sgi_shared SHARED src/sgi.c)

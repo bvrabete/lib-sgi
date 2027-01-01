@@ -3,3 +3,13 @@ build/
 *.a
 *.so
 *.so.*
+
+# CMake intermediate files
+CMakeFiles/*
+*.cmake
+CMakeCache.txt
+Makefile
+*.pc
+
+# test binary
+test_*
