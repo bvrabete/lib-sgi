@@ -14,14 +14,23 @@
         "connectionId": "bvrabete",
         "projectKey": "bvrabete_lib-sgi"
     },
+    "cSpell.language": "en-GB",
+    "cSpell.allowCompoundWords": true,
     "cSpell.words": [
         "ctest",
+        "dir",
+        "extern",
+        "fseeki",
+        "INCLUDEDIR",
         "LIBSGI",
+        "MSVC",
         "pixmax",
         "pixmin",
         "rgba",
         "RGBRGB",
+        "SOVERSION",
         "Vrabete",
+        "Wextra",
         "xsize",
         "ysize",
         "zsize"
